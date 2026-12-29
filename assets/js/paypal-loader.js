@@ -15,13 +15,20 @@
 
     let timer = null;
 
+    // Set when the timeout hid the loader, so it isn't shown again until EDD hides its spinner.
+    let expired = false;
+
     function sync() {
         const spinner = document.getElementById( SPINNER_ID );
         const container = document.getElementById( 'edd-paypal-container' );
         const opening = spinner && container && spinner.style.display !== 'none' && ! spinner.closest( '.edd-paypal-processing' );
         const loader = container && container.querySelector( '.' + LOADER_CLASS );
 
-        if ( opening && ! loader ) {
+        if ( ! opening ) {
+            expired = false;
+        }
+
+        if ( opening && ! loader && ! expired ) {
             show( container );
         } else if ( ! opening && loader ) {
             hide( loader );
@@ -43,7 +50,10 @@
         container.classList.add( LOADER_CLASS + '-active' );
         container.append( loader );
 
-        timer = setTimeout( () => hide( loader ), TIMEOUT );
+        timer = setTimeout( () => {
+            expired = true;
+            hide( loader );
+        }, TIMEOUT );
     }
 
     /**
