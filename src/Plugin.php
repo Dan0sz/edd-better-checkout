@@ -109,6 +109,9 @@ class Plugin {
 
         // The date of the first automatic renewal in EDD Recurring's notice for manual renewals.
         new RenewalNotice();
+
+        // A loader while EDD creates the PayPal order, before PayPal's window shows the payment.
+        new PayPalLoader();
     }
 
     /**
